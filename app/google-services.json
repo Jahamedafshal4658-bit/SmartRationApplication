@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "357799537620",
+    "project_id": "smartration-3f730",
+    "storage_bucket": "smartration-3f730.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:357799537620:android:e5000bc5b61d0fb34dc441",
+        "android_client_info": {
+          "package_name": "com.example.smartration"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBlFJ_imhdNIRuBMaoDUwBuuNY1Gn-UiFM"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
