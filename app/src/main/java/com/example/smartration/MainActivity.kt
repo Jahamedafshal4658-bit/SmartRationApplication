@@ -14,8 +14,6 @@ class MainActivity : AppCompatActivity() {
         if (auth.currentUser == null) {
             startActivity(Intent(this, LoginActivity::class.java))
         } else {
-            // Redirect to HomeActivity if already logged in
-            // Assuming HomeActivity is your main landing page
             val intent = Intent(this, com.example.smartration.activities.HomeActivity::class.java)
             startActivity(intent)
         }
