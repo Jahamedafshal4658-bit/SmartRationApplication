@@ -56,7 +56,6 @@ class ProductActivity : AppCompatActivity() {
                 }
                 
                 recyclerView.adapter = ProductAdapter(productList) { product ->
-                    // Allow adding multiple items of the same type
                     selectedProducts.add(product)
                     updateCartButton()
                 }
