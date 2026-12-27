@@ -16,8 +16,6 @@ class FingerAuthActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        // Using a placeholder or existing layout if available
-        // setContentView(R.layout.activity_finger_auth) 
 
         executor = ContextCompat.getMainExecutor(this)
         biometricPrompt = BiometricPrompt(this, executor,
