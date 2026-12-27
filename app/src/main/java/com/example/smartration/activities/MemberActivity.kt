@@ -53,7 +53,6 @@ class MemberActivity : AppCompatActivity() {
                 override fun onAuthenticationSucceeded(result: BiometricPrompt.AuthenticationResult) {
                     super.onAuthenticationSucceeded(result)
                     Toast.makeText(applicationContext, "Identity Verified Successfully!", Toast.LENGTH_SHORT).show()
-                    // Navigate to Product Selection after successful auth
                     val intent = Intent(this@MemberActivity, ProductActivity::class.java)
                     startActivity(intent)
                     finish()
@@ -72,28 +71,22 @@ class MemberActivity : AppCompatActivity() {
             .build()
     }
 
-    /**
-     * Verifies member identity using Face/Biometric authentication
-     */
     private fun verifyMemberIdentity(memberName: String) {
         val biometricManager = BiometricManager.from(this)
         val authenticators = BiometricManager.Authenticators.BIOMETRIC_STRONG or BiometricManager.Authenticators.DEVICE_CREDENTIAL
         
         when (biometricManager.canAuthenticate(authenticators)) {
             BiometricManager.BIOMETRIC_SUCCESS -> {
-                // Device can authenticate, start the process
                 biometricPrompt.authenticate(promptInfo)
             }
             BiometricManager.BIOMETRIC_ERROR_NO_HARDWARE -> {
                 Toast.makeText(this, "Face/Biometric hardware not available", Toast.LENGTH_LONG).show()
-                // Fallback: Proceed with just password/PIN if hardware is missing
                 startActivity(Intent(this, ProductActivity::class.java))
             }
             BiometricManager.BIOMETRIC_ERROR_NONE_ENROLLED -> {
                 Toast.makeText(this, "Please set up Face/Biometric in your phone settings", Toast.LENGTH_LONG).show()
             }
             else -> {
-                // Generic error, try to prompt anyway as fallback might work
                 biometricPrompt.authenticate(promptInfo)
             }
         }
@@ -107,7 +100,6 @@ class MemberActivity : AppCompatActivity() {
                     if (rationCard != null) {
                         headOfFamilyTv.text = "Head: ${rationCard.headOfFamily}"
                         recyclerView.adapter = MemberAdapter(rationCard.members) { member ->
-                            // Use the new verify method
                             verifyMemberIdentity(member)
                         }
                     }
