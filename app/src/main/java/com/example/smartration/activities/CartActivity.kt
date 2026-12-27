@@ -35,7 +35,6 @@ class CartActivity : AppCompatActivity() {
             cartList = data.filterIsInstance<Product>() as ArrayList<Product>
         }
 
-        // Grouping items to show counts
         val countsMap = cartList.groupingBy { it.productId }.eachCount()
         val distinctItems = cartList.distinctBy { it.productId }
         
@@ -44,7 +43,6 @@ class CartActivity : AppCompatActivity() {
             groupedCartItems.add(CartItem(product, countsMap[product.productId] ?: 0))
         }
 
-        // Updated adapter to show CartItem (Product + Count)
         cartRecyclerView.adapter = CartAdapter(groupedCartItems)
 
         val total = cartList.sumOf { it.price }
