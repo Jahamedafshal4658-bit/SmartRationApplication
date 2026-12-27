@@ -14,7 +14,7 @@ class BillingActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.payment_activity)
 
-        txtTotal = findViewById(R.id.totalAmount) // Assuming ID based on common patterns
+        txtTotal = findViewById(R.id.totalAmount) 
 
         val data = intent.getSerializableExtra("SELECTED_PRODUCTS")
         if (data is ArrayList<*>) {
