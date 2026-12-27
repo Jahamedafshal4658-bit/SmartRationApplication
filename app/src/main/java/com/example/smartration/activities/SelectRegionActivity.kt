@@ -26,7 +26,6 @@ class SelectRegionActivity : AppCompatActivity() {
 
         continueBtn.setOnClickListener {
             val intent = Intent(this, LoginActivity::class.java)
-            // Optionally pass selection via intent
             intent.putExtra("SELECTED_STATE", stateSpinner.selectedItem.toString())
             intent.putExtra("SELECTED_LANGUAGE", languageSpinner.selectedItem.toString())
             startActivity(intent)
