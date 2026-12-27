@@ -69,7 +69,6 @@ class HomeActivity : AppCompatActivity() {
     }
 
     private fun addSampleData() {
-        // Updated sample data with Tamil names
         val samples = listOf(
             Product("", "Rice", "அரிசி", 55.0, 100),
             Product("", "Wheat Flour", "கோதுமை மாவு", 40.0, 50),
