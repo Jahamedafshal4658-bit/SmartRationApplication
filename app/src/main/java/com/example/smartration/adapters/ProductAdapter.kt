@@ -29,7 +29,6 @@ class ProductAdapter(
     override fun onBindViewHolder(holder: ViewHolder, position: Int) {
         val product = list[position]
 
-        // Requirement: English name and Tamil name in bracket
         val displayName = if (product.nameTamil.isNotEmpty()) {
             "${product.name} (${product.nameTamil})"
         } else {
