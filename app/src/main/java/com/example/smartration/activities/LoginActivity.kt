@@ -58,7 +58,6 @@ class LoginActivity : AppCompatActivity() {
                     val existingPassword = document.getString("password")
                     
                     if (existingPassword == null) {
-                        // First time login - set the password
                         db.collection("ration_cards").document(id)
                             .update("password", pass)
                             .addOnSuccessListener {
@@ -71,7 +70,6 @@ class LoginActivity : AppCompatActivity() {
                                 Toast.makeText(this, "Failed to set password: ${e.message}", Toast.LENGTH_SHORT).show()
                             }
                     } else {
-                        // Regular login - check password
                         progressBar.visibility = View.GONE
                         if (existingPassword == pass) {
                             navigateToNext(id)
